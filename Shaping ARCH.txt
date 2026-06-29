@@ -1,0 +1,25 @@
+Architecture
+Publisher
+     │
+     ▼
+Amazon API Gateway
+     │
+     ▼
+Amazon SQS
+     │
+     ▼
+AWS Lambda
+(Traffic Shaping Agent)
+     │
+     ├────────► Amazon DynamoDB
+     │          Campaigns
+     │          Budgets
+     │          Metrics
+     │
+     ├────────► Amazon Kinesis
+     │          Impression Events
+     │
+     └────────► CloudWatch
+                Logs & Monitoring
+				
+This implementation is suitable as a coding sample or starting point for an ad-tech traffic shaping service. In a production demand-side platform (DSP) or supply-side platform (SSP), you would typically extend it with real-time feature retrieval (for example from Amazon ElastiCache), machine learning inference through Amazon SageMaker or Amazon Bedrock, frequency capping, geo/device targeting, A/B experimentation, fraud scoring, adaptive pacing, and dynamic bid optimization while preserving low-latency execution.
